@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>e-Banking</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+<body>
+    <div class="app-container">
+        <header class="header">
+            <div class="logo">
+                <div class="logo-placeholder">EB</div>
+                <span class="logo-text">E-Banking</span>
+            </div>
+            <div class="header-actions">
+                <button class="header-btn"><i class="fas fa-bell"></i></button>
+                <button class="header-btn"><i class="fas fa-question-circle"></i></button>
+                <div class="user-info">
+                    <div class="profile-circle">MM</div>
+                    <span class="username">Max Mustermann</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="balance-section">
+                <div class="balance-header">
+                    <h2>Account Overview</h2>
+                    <div class="account-number">Account: DE89 3704 0044 0532 0130 00</div>
+                </div>
+                <div class="balance-amount">
+                    <span class="currency">€</span>
+                    <span class="amount">123.456,78</span>
+                </div>
+                <div class="current-date" id="current-date"></div>
+            </div>
+
+            <div class="transactions-section">
+                <h3>Recent Transactions</h3>
+                <div class="transactions-list">
+                    <div class="transaction-item">
+                        <div class="transaction-icon">
+                            <i class="fas fa-file-invoice-dollar"></i>
+                        </div>
+                        <div class="transaction-details">
+                            <div class="transaction-title">Consulting Services</div>
+                            <div class="transaction-date">05.08.2025</div>
+                        </div>
+                        <div class="transaction-amount">5300.00</div>
+                    </div>
+
+                    <div class="transaction-item">
+                        <div class="transaction-icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <div class="transaction-details">
+                            <div class="transaction-title">Rent</div>
+                            <div class="transaction-date">06.08.2025</div>
+                        </div>
+                        <div class="transaction-amount">-1200.00</div>
+                    </div>
+
+                    <div class="transaction-item">
+                        <div class="transaction-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="transaction-details">
+                            <div class="transaction-title">Supermarket</div>
+                            <div class="transaction-date">06.08.2025</div>
+                        </div>
+                        <div class="transaction-amount">-125.50</div>
+                    </div>
+
+                    <div class="transaction-item">
+                        <div class="transaction-icon">
+                            <i class="fas fa-train"></i>
+                        </div>
+                        <div class="transaction-details">
+                            <div class="transaction-title">Public Transport</div>
+                            <div class="transaction-date">08.08.2025</div>
+                        </div>
+                        <div class="transaction-amount">-35.00</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <nav class="sidebar">
+            <a href="#" class="nav-item active">
+                <i class="fas fa-home"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fas fa-wallet"></i>
+                <span>Accounts</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fas fa-exchange-alt"></i>
+                <span>Transfers</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fas fa-file-invoice"></i>
+                <span>Bills</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fas fa-credit-card"></i>
+                <span>Cards</span>
+            </a>
+            <div class="nav-item">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </div>
+            <div class="sidebar-actions">
+                <button class="action-btn tech-support-btn" onclick="startSupportChat()">
+                    <i class="fas fa-headset"></i>
+                    Contact Tech-Support
+                </button>
+                <button class="action-btn banker-btn" onclick="startChatRM()">
+                    <i class="fas fa-user-tie"></i>
+                    Contact your Banker
+                </button>
+            </div>
+        </nav>
+
+    </div>
+    <script src="script.js"></script>
+    <script src="unblu-integration.js"></script>
+</body>
+</html>

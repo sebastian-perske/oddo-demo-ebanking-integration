@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unblu Integration Demo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .container {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .status {
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        .success { background-color: #d4edda; color: #155724; }
+        .error { background-color: #f8d7da; color: #721c24; }
+        .loading { background-color: #d1ecf1; color: #0c5460; }
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <h1>Unblu Integration Demo</h1>
+    
+    <div class="container">
+        <h2>Integration Status</h2>
+        <div id="status" class="loading">Initializing Unblu...</div>
+        <button onclick="checkStatus()">Check Status</button>
+        <button onclick="reinitialize()">Reinitialize</button>
+    </div>
+
+    <div class="container">
+        <h2>API Methods</h2>
+        <button onclick="startChat()" id="startChatBtn" disabled>Start Chat</button>
+        <button onclick="openVideoCall()" id="openVideoBtn" disabled>Start Video Call</button>
+        <button onclick="openCobrowsing()" id="openCobrowseBtn" disabled>Start Co-browsing</button>
+    </div>
+
+    <div class="container">
+        <h2>Console Output</h2>
+        <div id="console" style="background-color: #f5f5f5; padding: 10px; height: 200px; overflow-y: scroll; font-family: monospace; font-size: 12px;">
+            <div>Console output will appear here...</div>
+        </div>
+    </div>
+
+    <script src="unblu-integration.js"></script>
+    <script>
+        function log(message) {
+            const console = document.getElementById('console');
+            const div = document.createElement('div');
+            div.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+            console.appendChild(div);
+            console.scrollTop = console.scrollHeight;
+        }
+
+        function updateStatus(message, type) {
+            const status = document.getElementById('status');
+            status.textContent = message;
+            status.className = `status ${type}`;
+        }
+
+        function enableButtons() {
+            document.getElementById('startChatBtn').disabled = false;
+            document.getElementById('openVideoBtn').disabled = false;
+            document.getElementById('openCobrowseBtn').disabled = false;
+        }
+
+        function disableButtons() {
+            document.getElementById('startChatBtn').disabled = true;
+            document.getElementById('openVideoBtn').disabled = true;
+            document.getElementById('openCobrowseBtn').disabled = true;
+        }
+
+        async function checkStatus() {
+            try {
+                log('Checking Unblu status...');
+                const api = await window.unbluIntegration.getApi();
+                log('Unblu API is ready');
+                log(`State: ${api.state}`);
+                updateStatus('Unblu is ready', 'success');
+                enableButtons();
+            } catch (error) {
+                log('Error: ' + error.message);
+                updateStatus('Unblu initialization failed', 'error');
+                disableButtons();
+            }
+        }
+
+        async function reinitialize() {
+            updateStatus('Reinitializing Unblu...', 'loading');
+            disableButtons();
+            log('Reinitializing Unblu...');
+            
+            try {
+                const api = await window.unbluIntegration.initialize();
+                log('Unblu reinitialized successfully');
+                updateStatus('Unblu is ready', 'success');
+                enableButtons();
+            } catch (error) {
+                log('Error: ' + error.message);
+                updateStatus('Reinitialization failed', 'error');
+            }
+        }
+
+        async function startChat() {
+            try {
+                const api = await window.unbluIntegration.getApi();
+                log('Starting chat...');
+                // Add your chat start logic here
+                log('Chat started');
+            } catch (error) {
+                log('Error starting chat: ' + error.message);
+            }
+        }
+
+        async function openVideoCall() {
+            try {
+                const api = await window.unbluIntegration.getApi();
+                log('Starting video call...');
+                // Add your video call logic here
+                log('Video call started');
+            } catch (error) {
+                log('Error starting video call: ' + error.message);
+            }
+        }
+
+        async function openCobrowsing() {
+            try {
+                const api = await window.unbluIntegration.getApi();
+                log('Starting co-browsing...');
+                // Add your co-browsing logic here
+                log('Co-browsing started');
+            } catch (error) {
+                log('Error starting co-browsing: ' + error.message);
+            }
+        }
+
+        // Initialize on page load
+        window.addEventListener('DOMContentLoaded', async () => {
+            log('Page loaded, checking Unblu status...');
+            await checkStatus();
+        });
+
+        // Override console.log to also show in our demo console
+        const originalLog = console.log;
+        console.log = function(...args) {
+            log(args.join(' '));
+            originalLog.apply(console, args);
+        };
+    </script>
+</body>
+</html>

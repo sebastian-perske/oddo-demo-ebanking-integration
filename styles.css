@@ -1,0 +1,674 @@
+/* Color Scheme */
+:root {
+    --primary: #003D39;
+    --primary-light: rgba(0, 61, 57, 0.1);
+    --primary-dark: #002c29;
+    --accent: #d52819;
+    --text-dark: #272529;
+    --text-light: #FFFFFF;
+    --bg-light: #FFFFFF;
+    --border-color: #e0e0e0;
+    --success: #28a745;
+    --error: #dc3545;
+    --warning: #ffc107;
+    --info: #17a2b8;
+    --box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+    --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    --border-radius: 8px;
+}
+
+/* Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+}
+
+body {
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    line-height: 1.6;
+    font-family: 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* App Layout */
+.app-container {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    grid-template-rows: 70px 1fr;
+    min-height: 100vh;
+}
+
+/* Header */
+.header {
+    grid-column: 2 / -1;
+    background-color: var(--bg-light);
+    box-shadow: var(--box-shadow);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 2.5rem;
+    z-index: 10;
+    position: sticky;
+    top: 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.logo-placeholder {
+    width: 40px;
+    height: 40px;
+    background-color: var(--primary);
+    color: var(--text-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.logo-text {
+    color: var(--primary);
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.header-btn {
+    background: none;
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--text-dark);
+    transition: var(--transition);
+    font-size: 1.1rem;
+    opacity: 0.7;
+}
+
+.header-btn:hover {
+    background-color: var(--primary-light);
+    color: var(--primary);
+    opacity: 1;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.user-info:hover {
+    background-color: var(--primary-light);
+}
+
+.profile-circle {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-light);
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: var(--transition);
+    flex-shrink: 0;
+}
+
+.username {
+    font-weight: 500;
+    color: var(--text-dark);
+    font-size: 0.95rem;
+}
+
+.user-info i {
+    font-size: 0.75rem;
+    color: var(--text-dark);
+    transition: var(--transition);
+    opacity: 0.7;
+}
+
+.user-info:hover i {
+    color: var(--primary);
+    opacity: 1;
+}
+
+/* Sidebar */
+.sidebar {
+    grid-row: 1 / -1;
+    background-color: var(--primary-light);
+    border-right: 1px solid var(--border-color);
+    padding: 2rem 0;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 1px 0 10px rgba(0, 0, 0, 0.05);
+    position: relative;
+    height: 100vh;
+}
+
+.sidebar nav {
+    flex: 0 0 auto;
+}
+
+.sidebar-actions {
+    margin-top: auto;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.action-btn {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.tech-support-btn {
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    border: 2px solid var(--primary-dark);
+}
+
+.tech-support-btn:hover {
+    background-color: var(--primary-light);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(0, 61, 57, 0.15);
+}
+
+.banker-btn {
+    background-color: var(--primary-dark);
+    color: var(--text-light);
+    border: 2px solid var(--primary-dark);
+    transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+}
+
+.banker-btn:hover {
+    background-color: var(--primary-color);
+    color: var(--primary-color);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(0, 61, 57, 0.15);
+}
+
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    padding: 0.9rem 2rem;
+    color: var(--text-dark);
+    text-decoration: none;
+    transition: var(--transition);
+    margin: 0.25rem 0.5rem;
+    border-radius: var(--border-radius);
+    font-weight: 400;
+    position: relative;
+    overflow: hidden;
+}
+
+.nav-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 4px;
+    background-color: var(--primary);
+    transform: scaleY(0);
+    transform-origin: center;
+    transition: transform 0.3s ease;
+}
+
+.nav-item:hover {
+    background-color: var(--primary-light);
+    color: var(--primary);
+}
+
+.nav-item:hover::before {
+    transform: scaleY(1);
+}
+
+.nav-item i {
+    margin-right: 1rem;
+    width: 24px;
+    text-align: center;
+    font-size: 1.1rem;
+    color: var(--text-dark);
+    transition: var(--transition);
+    opacity: 0.7;
+}
+
+.nav-item:hover i {
+    color: var(--primary);
+    opacity: 1;
+}
+
+.nav-item.active {
+    background-color: var(--primary-light);
+    color: var(--primary);
+    font-weight: 500;
+}
+
+.nav-item.active i {
+    color: var(--primary);
+    opacity: 1;
+}
+
+.nav-item.active::before {
+    background-color: var(--accent);
+    transform: scaleY(1);
+}
+
+/* Main Content */
+.main-content {
+    padding: 2rem;
+    overflow-y: auto;
+}
+
+/* Balance Section */
+.balance-section {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: var(--text-light);
+    padding: 2.5rem 2.5rem 2rem;
+    border-radius: var(--border-radius);
+    margin-bottom: 2rem;
+    box-shadow: var(--box-shadow);
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.balance-section::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 100%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.balance-section:hover::before {
+    opacity: 1;
+}
+
+.balance-section:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 61, 57, 0.2);
+}
+
+.balance-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    position: relative;
+    z-index: 1;
+}
+
+.balance-header h2 {
+    font-weight: 500;
+    font-size: 1.4rem;
+    letter-spacing: 0.3px;
+    margin: 0;
+}
+
+.account-number {
+    font-size: 0.85rem;
+    opacity: 0.85;
+    font-weight: 300;
+    letter-spacing: 0.3px;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 0.35rem 0.8rem;
+    border-radius: 15px;
+    backdrop-filter: blur(5px);
+}
+
+.balance-amount {
+    font-size: 2.6rem;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+}
+
+.currency {
+    font-size: 1.8rem;
+    margin-right: 0.5rem;
+    font-weight: 300;
+    opacity: 0.9;
+}
+
+/* Add a subtle pattern overlay */
+.balance-section::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    opacity: 0.4;
+    z-index: 0;
+}
+
+/* Transactions Section */
+.transactions-section {
+    background-color: var(--bg-light);
+    border-radius: var(--border-radius);
+    padding: 2rem;
+    box-shadow: var(--box-shadow);
+    position: relative;
+    overflow: hidden;
+}
+
+.transactions-section h3 {
+    color: var(--primary);
+    margin: 0 0 1.5rem;
+    font-weight: 500;
+    font-size: 1.35rem;
+    position: relative;
+    padding-bottom: 0.75rem;
+}
+
+.transactions-section h3::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 50px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary), rgba(0, 61, 57, 0.2));
+    border-radius: 3px;
+}
+
+.transactions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.transaction-item {
+    display: flex;
+    align-items: center;
+    padding: 1.1rem 1.25rem;
+    border-radius: var(--border-radius);
+    background-color: var(--bg-light);
+    transition: var(--transition);
+    cursor: pointer;
+    position: relative;
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+}
+
+.transaction-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 3px;
+    background: linear-gradient(to bottom, var(--primary), var(--primary-dark));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.transaction-item:hover {
+    transform: translateX(8px);
+    border-color: var(--primary);
+    box-shadow: 0 5px 15px rgba(0, 61, 57, 0.1);
+}
+
+.transaction-item:hover::before {
+    opacity: 1;
+}
+
+.transaction-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-light);
+    margin-right: 1.25rem;
+    flex-shrink: 0;
+    font-size: 1.1rem;
+    box-shadow: 0 4px 10px rgba(0, 61, 57, 0.15);
+    transition: var(--transition);
+}
+
+.transaction-details {
+    flex-grow: 1;
+    min-width: 0;
+}
+
+.transaction-title {
+    font-weight: 500;
+    margin-bottom: 0.2rem;
+    color: var(--text-dark);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.transaction-date {
+    font-size: 0.8rem;
+    color: var(--text-dark);
+    font-weight: 400;
+    opacity: 0.7;
+}
+
+.transaction-amount {
+    font-weight: 500;
+    font-size: 1.05rem;
+    color: var(--success);
+    white-space: nowrap;
+    margin-left: 1rem;
+    transition: var(--transition);
+}
+
+.transaction-amount.negative {
+    color: var(--error);
+}
+
+/* Add subtle animation to transaction items */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.transaction-item {
+    animation: slideIn 0.4s ease-out forwards;
+    opacity: 0;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Stagger the animations */
+.transaction-item:nth-child(1) { animation-delay: 0.1s; }
+.transaction-item:nth-child(2) { animation-delay: 0.2s; }
+.transaction-item:nth-child(3) { animation-delay: 0.3s; }
+
+/* Ripple effect */
+.ripple {
+    position: absolute;
+    border-radius: 50%;
+    background-color: rgba(0, 61, 57, 0.2);
+    transform: scale(0);
+    animation: ripple 0.6s linear;
+    pointer-events: none;
+}
+
+@keyframes ripple {
+    to {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+/* Current date in balance section */
+.current-date {
+    font-size: 0.85rem;
+    opacity: 0.9;
+    font-weight: 300;
+    margin-top: 0.5rem;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* Responsive adjustments */
+@media (max-width: 1200px) {
+    .balance-amount {
+        font-size: 2.2rem;
+    }
+    
+    .currency {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .app-container {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr auto;
+    }
+    
+    .sidebar {
+        grid-row: auto;
+        grid-column: 1 / -1;
+        flex-direction: row;
+        overflow-x: auto;
+        padding: 0.5rem;
+        border-right: none;
+        border-bottom: 1px solid var(--medium-gray);
+    }
+    
+    .nav-item {
+        padding: 0.75rem 1rem;
+        white-space: nowrap;
+    }
+    
+    .nav-item i {
+        margin-right: 0.5rem;
+    }
+    
+    .header {
+        grid-column: 1 / -1;
+        padding: 0.75rem 1rem;
+    }
+    
+    .logo-text {
+        display: none;
+    }
+    
+    .balance-section {
+        padding: 1.5rem;
+    }
+    
+    .balance-amount {
+        font-size: 1.8rem;
+    }
+    
+    .currency {
+        font-size: 1.3rem;
+    }
+    
+    .transactions-section {
+        padding: 1.25rem;
+    }
+    
+    .transaction-item {
+        padding: 1rem;
+    }
+    
+    .transaction-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 1rem;
+        margin-right: 1rem;
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    .app-container {
+        grid-template-columns: 80px 1fr;
+    }
+    
+    .nav-item span {
+        display: none;
+    }
+    
+    .nav-item i {
+        margin-right: 0;
+        font-size: 1.2rem;
+    }
+    
+    .header {
+        padding: 0 1rem;
+    }
+    
+    .main-content {
+        padding: 1rem;
+    }
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.transaction-item {
+    animation: fadeIn 0.3s ease-out forwards;
+    opacity: 0;
+}
+
+/* Add staggered animation for transaction items */
+.transaction-item:nth-child(1) { animation-delay: 0.1s; }
+.transaction-item:nth-child(2) { animation-delay: 0.2s; }
+.transaction-item:nth-child(3) { animation-delay: 0.3s; }
